@@ -16,6 +16,7 @@ def head(title,desc,root,search,path=''):
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>(function(){{var t=null;try{{t=localStorage.getItem("usca-theme")}}catch(e){{}}document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")}})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="claude:search" content="{search}">
@@ -32,20 +33,28 @@ def head(title,desc,root,search,path=''):
 <meta name="twitter:creator" content="@dmgerbino">
 <meta name="twitter:image" content="{BASE}{path}og.png?v={CARD_VERSION}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{root}assets/site.css">
 <script>new MutationObserver(()=>{{for(const c of document.querySelectorAll('.stack td:not([data-l])')){{let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}}}).observe(document,{{childList:true,subtree:true}})</script>
 </head>
 <body>
 '''
+THEME_TOGGLE='''<div class="theme"><span id="theme-label" aria-live="polite">Dark mode</span><label class="toggle" for="theme-toggle"><input type="checkbox" id="theme-toggle" role="switch" aria-label="Dark mode" aria-checked="true" checked><span class="toggle-track"></span></label></div>'''
+THEME_SCRIPT='''<script>(function(){var r=document.documentElement,t=document.getElementById("theme-toggle"),l=document.getElementById("theme-label");
+function a(d){r.setAttribute("data-theme",d?"dark":"light");t.checked=d;t.setAttribute("aria-checked",String(d));l.textContent=d?"Dark mode":"Light mode"}
+a(r.getAttribute("data-theme")!=="light");
+t.addEventListener("change",function(){a(t.checked);try{localStorage.setItem("usca-theme",t.checked?"dark":"light")}catch(e){}})})()</script>
+'''
 def bar(root,cur):
-    links=[('index.html','Applications'),('charter-types/','Charter guide'),('index.html#method','Method')]
-    m=''.join(f'<a href="{root}{h}"'+(' aria-current="page"' if cur==l else '')+f'>{l}</a>' for h,l in links)
-    return f'''<header class="bar"><div class="wrap"><a class="brand" href="{root}index.html">{SITE}</a><nav class="menu" aria-label="Site">{m}</nav></div></header>
+    """Same top as David's other report sites: a back link on inner pages, then the byline and the dark-mode switch."""
+    back=f'<nav class="pub-nav"><a href="{root}index.html">← All charter applications</a></nav>\n' if root else ''
+    return back+f'''<header class="top wrap"><span class="byline">U.S. bank charter tracker by <a href="https://dmgerbino.com">David Gerbino</a></span>{THEME_TOGGLE}</header>
 '''
 def foot(root):
-    return f'''<footer><div class="wrap">Research and design by @dmgerbino. Data from the OCC, FDIC, NCUA, state banking regulators and company filings, as of {UPDATED}. Not investment advice. <a href="{root}changes/">Changes to this site</a></div></footer>
-'''
+    return f'''<footer><div class="wrap"><p>By <a href="https://dmgerbino.com">dmgerbino.com</a>. Data from the OCC, FDIC, NCUA, state banking regulators and company filings, as of {UPDATED}. Not investment advice.</p>
+<p class="pub-chg"><a href="{root}changes/">Change log</a>: every change to this site, by date.</p></div></footer>
+'''+THEME_SCRIPT
 # ---------------- index ----------------
 idx=head(SITE,'Every new U.S. bank, trust bank, industrial bank and credit union charter application filed in 2025 and 2026, with status, regulator and a report on each applicant.','',
  'A tracker of new U.S. bank and credit union charter applications for 2025 and 2026. Visitors see headline counts, a quarterly bar chart of OCC filings, the latest filings with links to applicant reports, and a filterable list by charter type, status and year. It is a dark blue and white data page, like a newspaper tracker of bank births.')+bar('','Applications')+'''<main>
@@ -136,7 +145,7 @@ def cell(v):
 mx=''.join(f'<tr><td><b>{t[0]}</b></td><td>{cell(t[2])}</td><td>{cell(t[3])}</td><td>{cell(t[4])}</td><td>{cell(t[5])}</td></tr>' for t in T)
 cards=''.join(f'<div class="type"><h3>{t[0]}</h3><div class="who">{t[1]}</div><p>{t[6]}</p><p><b>Pros:</b> {t[7]}</p><p><b>Cons:</b> {t[8]}</p><p><b>Who picks it:</b> {t[9]}</p></div>' for t in T)
 g=head('Bank charter guide','A plain-language guide to U.S. bank charters: national banks, state banks, credit unions, industrial loan companies, national trust banks, Wyoming SPDIs and stablecoin issuers, with pros and cons of each.','../',
- 'A plain-language guide comparing U.S. bank and credit union charter types. Visitors see a yes or no comparison of deposits, lending, Federal Reserve access and ownership, then a card for each charter with pros, cons and who picks it. Dark blue and white, like an explainer page in a newspaper.',path='charter-types/')+bar('../','Charter guide')+f'''<main>
+ 'A plain-language guide comparing U.S. bank and credit union charter types. Visitors see a yes or no comparison of deposits, lending, Federal Reserve access and ownership, then a card for each charter with pros, cons and who picks it. Black with white text and blue links, matching his other report sites, like an explainer page in a newspaper.',path='charter-types/')+bar('../','Charter guide')+f'''<main>
 <div class="hero"><div class="wrap">
 <p class="eyebrow">Charter guide</p>
 <h1>Eight ways to become a bank, and what each one lets you do</h1>
@@ -163,13 +172,12 @@ import html as _h
 _ch=json.load(open(S+'/data/changes.json'))['changes']
 _days={}
 for c in _ch: _days.setdefault(c['date'],[]).append(c)
-_items=''.join(f'<section class="day"><h2>{datetime.date.fromisoformat(d).strftime("%B %-d, %Y")}</h2><ul class="tight">'+''.join(f'<li><span class="kind">{_h.escape(c["kind"])}</span> {_h.escape(c["text"])}</li>' for c in cs)+'</ul></section>' for d,cs in _days.items())
+_items=''.join(f'<section class="day" aria-labelledby="d{d}"><h2 id="d{d}">{datetime.date.fromisoformat(d).strftime("%b %-d, %Y")} <span class="ct">{len(cs)} change{"s" if len(cs)!=1 else ""}</span></h2><ul class="chg">'+''.join(f'<li><span class="ar">{_h.escape(c["kind"])}</span><span>{_h.escape(c["text"])}</span></li>' for c in cs)+'</ul></section>' for d,cs in _days.items())
 cp=head('Changes to this site','Every change to the U.S. Bank Charter Applications site, by date, from new reports and data updates down to design and typography.','../',
- 'A plain log of every change made to the U.S. Bank Charter Applications site, newest first, grouped by date. Each line has a short label such as Added, Data or Design and one sentence saying what changed. Dark blue and white, like a newspaper corrections column.',path='changes/')+bar('../','')+f'''<main>
+ 'A plain log of every change made to the U.S. Bank Charter Applications site, newest first, grouped by date. Each line has a short label such as Added, Data or Design and one sentence saying what changed. Black with white text and blue links, matching his other report sites, like a newspaper corrections column.',path='changes/')+bar('../','')+f'''<main>
 <div class="hero"><div class="wrap">
-<p class="eyebrow">Changes</p>
-<h1>Every change to this site</h1>
-<p class="lede">New reports, data updates, fixes and design changes, down to typography, newest first.</p>
+<h1>Change log</h1>
+<p class="lede">Every change to this site, newest first: new reports, data updates, fixes and design changes, down to typography. Dates are Eastern time.</p>
 </div></div>
 <section><div class="wrap changes">{_items}
 <p class="note">This log is also a <a href="../data/changes.json">data file</a>.</p>
@@ -178,4 +186,12 @@ cp=head('Changes to this site','Every change to the U.S. Bank Charter Applicatio
 '''+foot('../')+'</body>\n</html>\n'
 os.makedirs(S+'/changes',exist_ok=True)
 open(S+'/changes/index.html','w').write(cp)
-print('built index.html, charter-types/index.html and changes/index.html')
+# ---------------- shared top and footer on every report page ----------------
+import re as _re
+for _r in json.load(open(S+'/reports.json')):
+    _p=f"{S}/{_r['year']}/{_r['slug']}/index.html"
+    _t=open(_p).read()
+    _t=_re.sub(r'<!-- site:top -->.*?<!-- /site:top -->','<!-- site:top -->'+bar('../../','').rstrip('\n')+'<!-- /site:top -->',_t,flags=_re.S)
+    _t=_re.sub(r'<!-- site:foot -->.*?<!-- /site:foot -->',lambda m:'<!-- site:foot -->'+foot('../../').rstrip('\n')+'<!-- /site:foot -->',_t,flags=_re.S)
+    open(_p,'w').write(_t)
+print('built index.html, charter-types/index.html, changes/index.html and the shared top and footer of each report')
