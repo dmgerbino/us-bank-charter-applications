@@ -57,6 +57,7 @@ The top-level `updated` date drives the "updated" line and the footer on the hom
 
    Update the `<title>`, description, `og:url`, `og:image`, `twitter:image` and canonical link in the head so they point at the new folder. Links back to the site use `../../`.
 4. **Fill in the share card** in `<year>/<slug>/og.json`: `kicker` (charter type), `name`, `parent` (owner and place) and four `facts` as `[label, value]` pairs.
+   Every applicant report's card uses the same layout, set in `report_card()` in `scripts/og.py`: the kicker, name and owner line, a thin rule, then the four figures in a two-by-two grid without boxes, with labels as large as the grid allows. Keep labels short (about 20 characters) so they stay large.
 5. **Link it.** In `data/applications.json`, set that filing's `report` to `<year>/<slug>/`. Add an entry to `reports.json` with `slug`, `year`, `id`, `institution`, `filed`, `added` and `updated`.
 6. **Build and check:**
 
@@ -91,6 +92,8 @@ Every push that changes what a reader sees gets a line on the Changes page, howe
 The footer link to the Changes page comes from `foot()` in `scripts/build_site.py`. A hand-written report page carries the same footer, so copy it from an existing report.
 
 ## Share cards for X
+
+On every card the smallest text is as large as the layout allows, because LinkedIn shows the image small. `og.py` sizes the footer row and the report card's labels to fit the space.
 
 Cards are black, set in Inter, 1200 x 630. **The bottom 96 px stay empty**, because X lays the site's address over the bottom of a large image card. `scripts/og.py` refuses to draw there, and `scripts/check.py` fails if anything appears there.
 When a card's layout changes, bump `CARD_VERSION` in both `scripts/og.py` and `scripts/build_site.py`, so the `?v=` on `og:image` changes and X fetches the new card.
