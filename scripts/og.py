@@ -29,7 +29,7 @@ SAFE_BOTTOM = 96
 CONTENT_BOTTOM = H - SAFE_BOTTOM
 # Bump when the card layout changes, and bump CARD_VERSION in build_site.py to match,
 # so the ?v= on og:image changes and X fetches the new card.
-CARD_VERSION = "1"
+CARD_VERSION = "2"
 
 BG, FG, MUTED, RULE, PANEL = "#000000", "#F0EDEA", "#A39F99", "#25292E", "#111418"
 ACCENT = "#5B9BD5"   # brand blue: site name, links
@@ -82,10 +82,19 @@ def fit(s, size, weight, room):
     return round(min(size, size * room / max(text_width(s, size, weight), 1)), 1)
 
 
+# The footer row's type size: the largest at which the byline and the site address fit on one line.
+FOOT_SIZE = None
+
+
 def footer():
+    global FOOT_SIZE
+    if FOOT_SIZE is None:
+        room = W - 2 * PAD - 48
+        need = text_width("By @dmgerbino", 100, 600) + text_width(SITE, 100, 500)
+        FOOT_SIZE = round(min(36, 100 * room / need), 1)
     return (f'<line x1="{PAD}" y1="464" x2="{W-PAD}" y2="464" stroke="{RULE}" stroke-width="2"/>'
-            + text(PAD, 510, "By @dmgerbino", 30, FG, 600)
-            + text(W - PAD, 510, SITE, 30, ACCENT, 500, "end"))
+            + text(PAD, 512, "By @dmgerbino", FOOT_SIZE, FG, 600)
+            + text(W - PAD, 512, SITE, FOOT_SIZE, ACCENT, 500, "end"))
 
 
 def render(svg, png_path):
@@ -102,14 +111,18 @@ def home_card(apps):
     st = lambda *ks: sum(1 for a in apps if a["status"] in ks)
     b = [f'<rect x="{PAD}" y="52" width="8" height="140" rx="4" fill="{BIRTH}"/>']
     b.append(text(PAD + 40, 126, "U.S. Bank Charter Applications", fit("U.S. Bank Charter Applications", 72, 700, W - 2 * PAD - 40), weight=700, ls=-2))
-    b.append(text(PAD + 40, 180, "Who wants to become a bank, and how far they got.", 32, MUTED))
+    b.append(text(PAD + 40, 184, "Who wants to become a bank, and how far they got.", 38, MUTED))
     num = str(n)
     b.append(text(PAD + 32, 380, num, 176, BIRTH, 700, ls=-6))
     nx = PAD + 32 + text_width(num, 176, 700) - 6 * len(num) + 28
-    b.append(text(nx, 296, "charter filings in 2025 and 2026", 44, FG, 700, ls=-0.5))
-    b.append(text(nx, 342, f"{st('Pending')} pending, {st('Approved', 'Opened')} approved or opened, "
-                           f"{st('Denied', 'Withdrawn', 'Deleted')} denied or withdrawn", 28, MUTED))
-    b.append(text(nx, 380, "Banks, trust banks, ILCs and credit unions", 28, MUTED))
+    room = W - PAD - nx
+    l1 = "charter filings in 2025 and 2026"
+    l2 = f"{st('Pending')} pending, {st('Approved', 'Opened')} approved or opened"
+    l3 = f"{st('Denied', 'Withdrawn', 'Deleted')} denied or withdrawn"
+    b.append(text(nx, 282, l1, fit(l1, 50, 700, room), FG, 700, ls=-0.5))
+    small = min(fit(l2, 38, 400, room), fit(l3, 38, 400, room))
+    b.append(text(nx, 334, l2, small, MUTED))
+    b.append(text(nx, 380, l3, small, MUTED))
     b.append(footer())
     return svg_doc("".join(b))
 
@@ -117,15 +130,15 @@ def home_card(apps):
 def guide_card():
     b = [f'<rect x="{PAD}" y="52" width="8" height="140" rx="4" fill="{ACCENT}"/>']
     b.append(text(PAD + 40, 120, "Bank charter guide", 72, weight=700, ls=-2))
-    b.append(text(PAD + 40, 176, "Eight ways to become a bank, and what each one allows.", 32, MUTED))
+    b.append(text(PAD + 40, 180, "Eight ways to become a bank, and what each one allows.", fit("Eight ways to become a bank, and what each one allows.", 38, 400, W - 2 * PAD - 40), MUTED))
     chips = ["National bank", "State bank", "Federal CU", "State CU", "ILC", "Trust bank", "Wyoming SPDI", "Stablecoin issuer"]
     x, y = PAD, 236
     for c in chips:
-        w = text_width(c, 28, 600) + 40
+        w = text_width(c, 34, 600) + 44
         if x + w > W - PAD:
-            x, y = PAD, y + 72
-        b.append(f'<rect x="{x:.1f}" y="{y}" width="{w:.1f}" height="52" rx="26" fill="{PANEL}" stroke="{RULE}" stroke-width="2"/>')
-        b.append(text(x + 20, y + 35, c, 28, FG, 600))
+            x, y = PAD, y + 80
+        b.append(f'<rect x="{x:.1f}" y="{y}" width="{w:.1f}" height="62" rx="31" fill="{PANEL}" stroke="{RULE}" stroke-width="2"/>')
+        b.append(text(x + 22, y + 43, c, 34, FG, 600))
         x += w + 14
     b.append(footer())
     return svg_doc("".join(b))
@@ -144,18 +157,23 @@ def changes_card(changes):
 
 
 def report_card(c):
+    """Kicker, name and owner line, then the four figures in a two-by-two grid with no
+    boxes, so the labels can be as large as the layout allows (LinkedIn shows cards small)."""
     room = W - 2 * PAD
-    b = [text(PAD, 78, c["kicker"].upper(), 24, BIRTH, 700, ls=2)]
-    b.append(text(PAD, 150, c["name"], fit(c["name"], 68, 700, room), weight=700, ls=-1.5))
-    b.append(text(PAD, 198, c["parent"], fit(c["parent"], 32, 400, room), MUTED))
+    kicker = c["kicker"].upper()
+    b = [text(PAD, 70, kicker, fit(kicker, 28, 700, room), BIRTH, 700, ls=2)]
+    b.append(text(PAD, 134, c["name"], fit(c["name"], 60, 700, room), weight=700, ls=-1.5))
+    b.append(text(PAD, 178, c["parent"], fit(c["parent"], 34, 400, room), MUTED))
+    b.append(f'<line x1="{PAD}" y1="206" x2="{W-PAD}" y2="206" stroke="{RULE}" stroke-width="2"/>')
     facts = c["facts"][:4]
-    gap = 16
-    bw = (room - gap * (len(facts) - 1)) / len(facts)
+    colw = (room - 40) / 2
+    lab = min(fit(l, 40, 500, colw) for l, _ in facts)
+    val = min(fit(v, 58, 700, colw) for _, v in facts)
     for i, (label, value) in enumerate(facts):
-        x = PAD + i * (bw + gap)
-        b.append(f'<rect x="{x:.1f}" y="244" width="{bw:.1f}" height="176" rx="16" fill="{PANEL}" stroke="{RULE}" stroke-width="2"/>')
-        b.append(text(x + 24, 292, label, fit(label, 24, 500, bw - 48), MUTED, 500))
-        b.append(text(x + 24, 368, value, fit(value, 44, 700, bw - 48), FG, 700, ls=-1))
+        x = PAD + (i % 2) * (colw + 40)
+        y = 250 + (i // 2) * 120
+        b.append(text(x, y, label, lab, MUTED, 500))
+        b.append(text(x, y + 58, value, val, FG, 700, ls=-1))
     b.append(footer())
     return svg_doc("".join(b))
 

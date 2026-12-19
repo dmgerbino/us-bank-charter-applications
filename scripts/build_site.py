@@ -6,7 +6,7 @@ not touched by this script. Run: python3 scripts/build_site.py
 import os
 S=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE='https://dmgerbino.github.io/us-bank-charter-applications/'
-CARD_VERSION='1'  # keep in step with CARD_VERSION in scripts/og.py
+CARD_VERSION='2'  # keep in step with CARD_VERSION in scripts/og.py
 import json,datetime
 _upd=json.load(open(S+'/data/applications.json'))['updated']
 UPDATED=datetime.date.fromisoformat(_upd).strftime('%B %-d, %Y')
