@@ -19,7 +19,7 @@ for a in apps:
         errs.append(f"{a.get('id')}: status {a.get('status')!r} not in {sorted(STATUSES)}")
     if a.get("report") and not os.path.exists(os.path.join(ROOT, a["report"], "index.html")):
         errs.append(f"{a['id']}: report folder {a['report']} has no index.html")
-cards = ["og.png", "charter-types/og.png"]
+cards = ["og.png", "charter-types/og.png", "changes/og.png"]
 for r in json.load(open(os.path.join(ROOT, "reports.json"))):
     rel = f"{r['year']}/{r['slug']}"
     for f in ["index.html", "og.json", "og.png"]:
@@ -36,5 +36,11 @@ for c in cards:
             errs.append(f"{c}: size {im.size}, want 1200x630")
         elif im.crop((0, 534, 1200, 630)).getextrema() != (0, 0):
             errs.append(f"{c}: something is drawn in the bottom 96px that X covers")
+ch = json.load(open(os.path.join(ROOT, "data", "changes.json")))["changes"]
+for c in ch:
+    if not (c.get("date") and c.get("kind") and c.get("text")):
+        errs.append(f"changes.json entry missing date, kind or text: {c}")
+if [c["date"] for c in ch] != sorted((c["date"] for c in ch), reverse=True):
+    errs.append("changes.json must list entries newest first")
 print("\n".join(errs) or f"OK: {len(apps)} filings, {len(cards)} share cards")
 sys.exit(1 if errs else 0)

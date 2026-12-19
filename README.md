@@ -18,7 +18,9 @@ Research and design by [@dmgerbino](https://x.com/dmgerbino). Not investment adv
 | `data/applications.json` | **The full list of filings. This is the source of truth.** The weekly check compares against it. |
 | `data/applications.csv` | The same list as CSV, made from the JSON. |
 | `reports.json` | The published applicant reports. |
-| `og.png`, `charter-types/og.png`, `<year>/<slug>/og.png` | 1200 x 630 share cards. |
+| `data/changes.json` | The public log of every change to the site, newest first. It builds `changes/index.html`. |
+| `changes/index.html` | The Changes page, linked from every page's footer. |
+| `og.png`, `charter-types/og.png`, `changes/og.png`, `<year>/<slug>/og.png` | 1200 x 630 share cards. |
 | `assets/site.css` | Shared styles (light and dark follow the reader's system setting). |
 | `scripts/` | Build, share card and check scripts (below). |
 
@@ -65,9 +67,28 @@ The top-level `updated` date drives the "updated" line and the footer on the hom
    python3 scripts/check.py           # fields, links and share cards
    ```
 
-7. **Review before publishing.** Look at the page at phone width (about 380 px) in light and dark mode, then commit and push to `main`. GitHub Pages publishes from `main` at the root.
+7. **Log the change** in `data/changes.json` (see "Logging every change" below), then run `python3 scripts/build_site.py` and `python3 scripts/og.py` again.
+8. **Review before publishing.** Look at the page at phone width (about 380 px) in light and dark mode, then commit and push to `main`. GitHub Pages publishes from `main` at the root.
 
 If the home page headline or lede (the "58 new national charter filings" sentence in `scripts/build_site.py`) no longer matches the data, update it in the same change.
+
+## Logging every change
+
+Every push that changes what a reader sees gets a line on the Changes page, however small: a new report, a data update, a fix, a wording change, a color or typography change.
+
+1. Add an entry at the **top** of `changes` in `data/changes.json`:
+
+   ```json
+   {"date": "2026-12-22", "kind": "Data", "text": "Added two new OCC trust bank filings and updated Dave Bank's status."}
+   ```
+
+   - `date`: the day the change goes live in Eastern time (America/New_York), `YYYY-MM-DD`.
+   - `kind`: Added, Changed, Fixed, Data, Design or Removed.
+   - `text`: one plain sentence saying what changed, written for a reader, not a developer.
+2. Run `python3 scripts/build_site.py` (rebuilds `changes/index.html`) and `python3 scripts/og.py` (refreshes the Changes share card).
+3. `python3 scripts/check.py` fails if an entry is missing a field or the list isn't newest first.
+
+The footer link to the Changes page comes from `foot()` in `scripts/build_site.py`. A hand-written report page carries the same footer, so copy it from an existing report.
 
 ## Share cards for X
 

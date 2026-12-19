@@ -43,7 +43,8 @@ def bar(root,cur):
     m=''.join(f'<a href="{root}{h}"'+(' aria-current="page"' if cur==l else '')+f'>{l}</a>' for h,l in links)
     return f'''<header class="bar"><div class="wrap"><a class="brand" href="{root}index.html">{SITE}</a><nav class="menu" aria-label="Site">{m}</nav></div></header>
 '''
-FOOT=f'''<footer><div class="wrap">Research and design by @dmgerbino. Data from the OCC, FDIC, NCUA, state banking regulators and company filings, as of {UPDATED}. Not investment advice.</div></footer>
+def foot(root):
+    return f'''<footer><div class="wrap">Research and design by @dmgerbino. Data from the OCC, FDIC, NCUA, state banking regulators and company filings, as of {UPDATED}. Not investment advice. <a href="{root}changes/">Changes to this site</a></div></footer>
 '''
 # ---------------- index ----------------
 idx=head(SITE,'Every new U.S. bank, trust bank, industrial bank and credit union charter application filed in 2025 and 2026, with status, regulator and a report on each applicant.','',
@@ -89,7 +90,7 @@ idx=head(SITE,'Every new U.S. bank, trust bank, industrial bank and credit union
 <p class="note">Sources: <a href="https://apps.occ.gov/CAS/">OCC Corporate Applications Search</a> · <a href="https://dfi.utah.gov/?p=15">Utah DFI</a> · <a href="https://www.fdic.gov/bank-examinations/summary-new-deposit-insurance-application-activities">FDIC</a></p>
 </div></section>
 </main>
-'''+FOOT+'''<script>
+'''+foot('')+'''<script>
 fetch('data/applications.json').then(r=>r.json()).then(J=>{
 const D=J.applications||[];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -152,8 +153,29 @@ g=head('Bank charter guide','A plain-language guide to U.S. bank charters: natio
 <p class="note" style="margin-top:20px">See who is applying for each one in the <a href="../index.html">applications list</a>.</p>
 </div></section>
 </main>
-'''+FOOT+'</body>\n</html>\n'
+'''+foot('../')+'</body>\n</html>\n'
 os.makedirs(S+'/charter-types',exist_ok=True)
 open(S+'/charter-types/index.html','w').write(g)
 
-print('built index.html and charter-types/index.html')
+
+# ---------------- changes ----------------
+import html as _h
+_ch=json.load(open(S+'/data/changes.json'))['changes']
+_days={}
+for c in _ch: _days.setdefault(c['date'],[]).append(c)
+_items=''.join(f'<section class="day"><h2>{datetime.date.fromisoformat(d).strftime("%B %-d, %Y")}</h2><ul class="tight">'+''.join(f'<li><span class="kind">{_h.escape(c["kind"])}</span> {_h.escape(c["text"])}</li>' for c in cs)+'</ul></section>' for d,cs in _days.items())
+cp=head('Changes to this site','Every change to the U.S. Bank Charter Applications site, by date, from new reports and data updates down to design and typography.','../',
+ 'A plain log of every change made to the U.S. Bank Charter Applications site, newest first, grouped by date. Each line has a short label such as Added, Data or Design and one sentence saying what changed. Dark blue and white, like a newspaper corrections column.',path='changes/')+bar('../','')+f'''<main>
+<div class="hero"><div class="wrap">
+<p class="eyebrow">Changes</p>
+<h1>Every change to this site</h1>
+<p class="lede">New reports, data updates, fixes and design changes, down to typography, newest first.</p>
+</div></div>
+<section><div class="wrap changes">{_items}
+<p class="note">This log is also a <a href="../data/changes.json">data file</a>.</p>
+</div></section>
+</main>
+'''+foot('../')+'</body>\n</html>\n'
+os.makedirs(S+'/changes',exist_ok=True)
+open(S+'/changes/index.html','w').write(cp)
+print('built index.html, charter-types/index.html and changes/index.html')

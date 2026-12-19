@@ -1,0 +1,40 @@
+{
+  "note": "Every public change to this site, newest first. Add an entry with each push, even small ones like typography.",
+  "changes": [
+    {
+      "date": "2026-12-19",
+      "kind": "Added",
+      "text": "Added this Changes page, with a link to it in the footer of every page."
+    },
+    {
+      "date": "2026-12-18",
+      "kind": "Added",
+      "text": "Launched the site. The home page lists 87 new charter filings from 2025 and 2026, with headline counts, a quarterly chart of OCC filings, the five latest filings and a list you can filter by charter type, status and year."
+    },
+    {
+      "date": "2026-12-18",
+      "kind": "Added",
+      "text": "Added the charter guide, which compares eight charter types (national bank, state bank, federal and state credit unions, ILC, national trust bank, Wyoming SPDI and stablecoin issuer) with pros, cons and who picks each one."
+    },
+    {
+      "date": "2026-12-18",
+      "kind": "Added",
+      "text": "Published the first applicant report: Dave Bank, N.A., a national bank application filed with the OCC on November 16, 2026."
+    },
+    {
+      "date": "2026-12-18",
+      "kind": "Data",
+      "text": "Published the full list of filings as data files in JSON and CSV, as of December 18, 2026."
+    },
+    {
+      "date": "2026-12-18",
+      "kind": "Design",
+      "text": "Added share cards for X and other social sites on the home page, the charter guide and the Dave Bank report: black, set in Inter, with the bottom strip left empty for the site address X shows."
+    },
+    {
+      "date": "2026-12-18",
+      "kind": "Design",
+      "text": "Set the type: IBM Plex Sans for text and Source Serif 4 for headlines. Light and dark mode follow your device setting, and on phones each table turns into stacked cards."
+    }
+  ]
+}

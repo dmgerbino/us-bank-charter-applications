@@ -10,9 +10,10 @@ Needs cairosvg (python3 -m pip install cairosvg) and the Inter font.
 
 Inputs:
   data/applications.json   every filing: the home card's counts
+  data/changes.json        the changes log: the changes card's count and latest date
   reports.json             published reports (slug, year, institution, ...)
   <year>/<slug>/og.json    a report card's figures (kicker, name, parent, facts)
-Outputs: og.png (home), charter-types/og.png (guide), <year>/<slug>/og.png (each report).
+Outputs: og.png (home), charter-types/og.png (guide), changes/og.png (changes log), <year>/<slug>/og.png (each report).
 """
 import json
 import os
@@ -130,6 +131,18 @@ def guide_card():
     return svg_doc("".join(b))
 
 
+def changes_card(changes):
+    import datetime as dt
+    b = [f'<rect x="{PAD}" y="52" width="8" height="140" rx="4" fill="{ACCENT}"/>']
+    b.append(text(PAD + 40, 120, "Changes to this site", 72, weight=700, ls=-2))
+    b.append(text(PAD + 40, 180, "Every update, from new reports to typography.", 38, MUTED))
+    last = dt.date.fromisoformat(changes[0]["date"]).strftime("%b %-d, %Y")
+    b.append(text(PAD, 300, f"{len(changes)} changes logged", 56, FG, 700, ls=-1))
+    b.append(text(PAD, 362, f"Latest on {last}", 38, MUTED))
+    b.append(footer())
+    return svg_doc("".join(b))
+
+
 def report_card(c):
     room = W - 2 * PAD
     b = [text(PAD, 78, c["kicker"].upper(), 24, BIRTH, 700, ls=2)]
@@ -154,6 +167,8 @@ def main(args):
     if not want:
         render(home_card(apps), os.path.join(ROOT, "og.png"))
         render(guide_card(), os.path.join(ROOT, "charter-types", "og.png"))
+        changes = json.load(open(os.path.join(ROOT, "data", "changes.json")))["changes"]
+        render(changes_card(changes), os.path.join(ROOT, "changes", "og.png"))
     for r in reports:
         rel = f'{r["year"]}/{r["slug"]}'
         if want and rel not in want:

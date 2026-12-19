@@ -75,3 +75,7 @@ a.card:hover{border-color:var(--ac)}
 a{color:var(--ac)}
 footer{padding:24px 0 48px;font-size:14px;color:var(--mu)}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mu);font-size:13px}.stack td:empty{display:none}.stack td.n{text-align:start}}
+footer a{color:inherit}
+.changes .day{margin:0 0 28px}
+.changes .day h2{font-size:20px;margin:0 0 8px}
+.changes .kind{display:inline-block;min-width:64px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--ac)}
