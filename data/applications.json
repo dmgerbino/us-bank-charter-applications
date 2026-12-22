@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-22",
  "note": "One record per filing. status is as of each source's last update; see source and note.",
  "applications": [
   {
@@ -232,7 +232,7 @@
   },
   {
    "id": "OCC-2025-343543",
-   "institution": "Bridge National TR Bank",
+   "institution": "Bridge National Trust Bank, N.A.",
    "parent": "Bridge (Stripe)",
    "charter_type": "National trust bank",
    "regulators": "OCC",
@@ -241,13 +241,13 @@
    "city": "New York",
    "date_filed": "2025-10-15",
    "status": "Approved",
-   "status_date": "2026-02-12",
+   "status_date": "2026-12-18",
    "source": "OCC Corporate Applications Search",
    "source_url": "https://apps.occ.gov/CAS/home/list?fromDte=01%2F01%2F2025&toDte=12%2F17%2F2026&bankName=&charter=&state=&locType=HQ&ctrlNumber=&actionType=&filingTypes=2",
    "source_type": "primary",
    "type_basis": "OCC filing subtype code (inferred)",
-   "note": "",
-   "report": ""
+   "note": "Final approval December 18, 2026 (preliminary conditional approval February 12, 2026). The OCC authorized it to open on December 21, 2026. Charter 25393.",
+   "report": "2025/bridge-national-trust-bank/"
   },
   {
    "id": "OCC-2025-343659",
@@ -1125,22 +1125,23 @@
   },
   {
    "id": "OCC-DA-cooper",
-   "institution": "The First National Bank in Cooper",
-   "parent": "",
+   "institution": "The First National Bank in Cooper (to become Ark Bank, N.A.)",
+   "parent": "Ark Financial Holding, Inc. (buyer)",
    "charter_type": "National bank",
    "regulators": "OCC",
    "track": "Crypto / digital assets",
    "state": "TX",
    "city": "Cooper",
    "date_filed": "2026-07-08",
-   "status": "Pending",
-   "status_date": "",
-   "source": "OCC digital-asset licensing applications page",
-   "source_url": "https://www.occ.gov/topics/charters-and-licensing/digital-assets-licensing-applications/index-digital-assets-licensing-applications.html",
+   "status": "Approved",
+   "status_date": "2026-12-18",
+   "source": "OCC Corporate Decision #1401",
+   "source_url": "https://www.occ.gov/topics/charters-and-licensing/interpretations-and-decisions/2026/cd1401.pdf",
    "source_type": "primary",
    "type_basis": "source",
-   "note": "Existing bank; likely a change of business plan, not a new charter. Not in CAS charter results.",
-   "report": ""
+   "note": "Existing bank (charter 13046), not a new charter. Conditional approval for a substantial asset change, a stablecoin subsidiary (Ark Fintech LLC) and the new name, tied to Ark Financial Holding buying the bank. It can start the new business only after the Fed approves that deal, which must close within six months.",
+   "report": "",
+   "existing_charter": true
   },
   {
    "id": "OCC-DA-lorum",

@@ -40,6 +40,7 @@ Each entry in `applications` is one filing:
 - `source`, `source_url`, `source_type` (`primary` for a regulator's own list, `press` for a news report).
 - `type_basis`: how the charter type was decided. `note`: anything a reader should know.
 - `report`: the report folder, such as `2026/dave-bank-na/`, or empty.
+- `existing_charter` (optional): `true` for an existing bank that is changing its business, owner or name rather than applying for a new charter (for example The First National Bank in Cooper). The list labels it "existing bank, not a new charter".
 
 The top-level `updated` date drives the "updated" line and the footer on the home page and guide.
 
