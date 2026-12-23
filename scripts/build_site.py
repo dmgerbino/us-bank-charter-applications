@@ -55,15 +55,44 @@ def foot(root):
     return f'''<footer><div class="wrap"><p>By <a href="https://dmgerbino.com">dmgerbino.com</a>. Data from the OCC, FDIC, NCUA, state banking regulators and company filings, as of {UPDATED}. Not investment advice.</p>
 <p class="pub-chg"><a href="{root}changes/">Change log</a>: every change to this site, by date.</p></div></footer>
 '''+THEME_SCRIPT
+# ---------------- latest reports (home page) ----------------
+# Built from reports.json, newest first by the day each report was added, so a new report
+# shows near the top of the home page as soon as it goes live. The headline comes from the
+# report's own <h1>.
+import html as _h, re as _re
+def _latest_reports(n=3):
+    rows={a['id']:a for a in json.load(open(S+'/data/applications.json'))['applications']}
+    reps=sorted(json.load(open(S+'/reports.json')),key=lambda r:(r['added'],r.get('updated',''),r['filed']),reverse=True)[:n]
+    out=[]
+    for r in reps:
+        rel=f"{r['year']}/{r['slug']}/"
+        page=open(S+'/'+rel+'index.html').read()
+        m=_re.search(r'<h1>(.*?)</h1>',page,_re.S)
+        hl=_re.sub(r'<[^>]+>','',m.group(1)).strip() if m else ''
+        a=rows.get(r['id'],{})
+        st=a.get('status','')
+        bits=[a.get('charter_type',''),(a.get('city','')+', ' if a.get('city') else '')+a.get('state',''),st]
+        added=datetime.date.fromisoformat(r['added']).strftime('%b %-d, %Y')
+        meta=' · '.join(_h.escape(b) for b in bits if b)+' · report added '+added
+        out.append(f'<a class="card" href="{rel}"><b>{_h.escape(r["institution"])}</b>'
+                   +(f'<div class="hl">{_h.escape(hl)}</div>' if hl else '')
+                   +f'<div class="m">{meta}</div><div class="go">Read the report</div></a>')
+    return ''.join(out)
+LATEST_REPORTS=_latest_reports()
 # ---------------- index ----------------
 idx=head(SITE,'Every new U.S. bank, trust bank, industrial bank and credit union charter application filed in 2025 and 2026, with status, regulator and a report on each applicant.','',
- 'A tracker of new U.S. bank and credit union charter applications for 2025 and 2026. Visitors see headline counts, a quarterly bar chart of OCC filings, the latest filings with links to applicant reports, and a filterable list by charter type, status and year. It is a dark blue and white data page, like a newspaper tracker of bank births.')+bar('','Applications')+'''<main>
+ 'A tracker of new U.S. bank and credit union charter applications for 2025 and 2026. Visitors see headline counts, the latest applicant reports, a quarterly bar chart of OCC filings, the latest filings, and a filterable list by charter type, status and year. It is a dark blue and white data page, like a newspaper tracker of bank births.')+bar('','Applications')+'''<main>
 <div class="hero"><div class="wrap">
 <p class="eyebrow">Bank births · updated '''+UPDATED+'''</p>
 <h1>Fintech and crypto firms are lining up to become banks</h1>
 <p class="lede">The OCC received 58 new national charter filings from January 2025 to mid-December 2026, twice as many in 2026 as in 2025. Most are trust banks for crypto and payments companies.</p>
 <div class="kpis" id="tk"></div>
 </div></div>
+<section class="alt"><div class="wrap">
+<h2>Latest reports</h2>
+<p class="note">The newest reports on companies applying to become banks, most recent first.</p>
+<div class="latest" id="reports">'''+LATEST_REPORTS+'''</div>
+</div></section>
 <section><div class="wrap">
 <h2>OCC filings doubled in 2026</h2>
 <p class="note">New charter filings received by the OCC each quarter.</p>

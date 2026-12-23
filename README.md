@@ -11,7 +11,7 @@ Research and design by [@dmgerbino](https://x.com/dmgerbino). Not investment adv
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | Home page: counts, quarterly OCC chart, latest filings, filterable list. It loads `data/applications.json` in the browser. |
+| `index.html` | Home page: counts, latest reports, quarterly OCC chart, latest filings, filterable list. The latest reports box is built from `reports.json` (newest `added` first); the rest loads `data/applications.json` in the browser. |
 | `charter-types/index.html` | Plain-language guide to each charter type, with pros and cons. |
 | `<year>/<slug>/index.html` | One applicant report, written by hand (for example `2026/dave-bank-na/`). |
 | `<year>/<slug>/og.json` | The figures on that report's share card. |
@@ -59,7 +59,7 @@ The top-level `updated` date drives the "updated" line and the footer on the hom
    Update the `<title>`, description, `og:url`, `og:image`, `twitter:image` and canonical link in the head so they point at the new folder. Links back to the site use `../../`.
 4. **Fill in the share card** in `<year>/<slug>/og.json`: `kicker` (charter type), `name`, `parent` (owner and place) and four `facts` as `[label, value]` pairs.
    Every applicant report's card uses the same layout, set in `report_card()` in `scripts/og.py`: the kicker, name and owner line, a thin rule, then the four figures in a two-by-two grid without boxes, with labels as large as the grid allows. Keep labels short (about 20 characters) so they stay large.
-5. **Link it.** In `data/applications.json`, set that filing's `report` to `<year>/<slug>/`. Add an entry to `reports.json` with `slug`, `year`, `id`, `institution`, `filed`, `added` and `updated`.
+5. **Link it.** In `data/applications.json`, set that filing's `report` to `<year>/<slug>/`. Add an entry to `reports.json` with `slug`, `year`, `id`, `institution`, `filed`, `added` and `updated`. `added` is the day the report goes live; the home page's Latest reports box shows the three newest by that date, with the headline from the report's `<h1>`, when you run `build_site.py`.
 6. **Build and check:**
 
    ```

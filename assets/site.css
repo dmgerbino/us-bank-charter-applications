@@ -97,6 +97,7 @@ a.card{border-left-color:var(--ac)}
 a.card b{color:var(--ac);text-decoration:underline;text-underline-offset:2px}
 a.card:hover,a.card:focus-visible{border-color:var(--ac)}
 .card b{font-weight:600}.card .m{font-size:.875rem;color:var(--mu)}
+.card .hl{font-family:var(--serif);font-weight:500;font-size:1.0625rem;line-height:1.35;color:var(--ink)}
 .go{color:var(--ac);font-size:.875rem;font-weight:600}
 
 /* charter guide */

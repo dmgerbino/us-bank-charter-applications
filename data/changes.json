@@ -2,6 +2,11 @@
   "note": "Every public change to this site, newest first. Add an entry with each push, even small ones like typography.",
   "changes": [
     {
+      "date": "2026-12-23",
+      "kind": "Added",
+      "text": "Added a Latest reports box near the top of the home page, so each new applicant report shows there, newest first, the day it goes live."
+    },
+    {
       "date": "2026-12-22",
       "kind": "Added",
       "text": "Published a report on Bridge National Trust Bank, Stripe's stablecoin trust bank, which won final OCC approval on December 18, 2026 and was cleared to open on December 21."
