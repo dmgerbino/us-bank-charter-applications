@@ -2,6 +2,11 @@
   "note": "Every public change to this site, newest first. Add an entry with each push, even small ones like typography.",
   "changes": [
     {
+      "date": "2026-12-28",
+      "kind": "Data",
+      "text": "Updated the Dave Bank report with the December 21 letter from 16 state attorneys general asking the OCC and the Federal Reserve to deny the charter, the National Consumer Law Center's comment, and the status of the Justice Department and FTC lawsuit."
+    },
+    {
       "date": "2026-12-23",
       "kind": "Added",
       "text": "Added a Latest reports box near the top of the home page, so each new applicant report shows there, newest first, the day it goes live."

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-28",
  "note": "One record per filing. status is as of each source's last update; see source and note.",
  "applications": [
   {
@@ -968,7 +968,7 @@
    "source_url": "https://apps.occ.gov/CAS/home/list?fromDte=01%2F01%2F2025&toDte=12%2F17%2F2026&bankName=&charter=&state=&locType=HQ&ctrlNumber=&actionType=&filingTypes=2",
    "source_type": "primary",
    "type_basis": "OCC filing subtype code (inferred)",
-   "note": "Comment period ends 12/21/2026. Also needs FDIC deposit insurance and Fed holding company approval.",
+   "note": "Comment period was scheduled to end 12/21/2026; 16 state attorneys general and the National Consumer Law Center filed letters opposing it. Also needs FDIC deposit insurance and Fed holding company approval.",
    "report": "2026/dave-bank-na/"
   },
   {
