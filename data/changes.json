@@ -2,6 +2,11 @@
   "note": "Every public change to this site, newest first. Add an entry with each push, even small ones like typography.",
   "changes": [
     {
+      "date": "2026-12-29",
+      "kind": "Data",
+      "text": "Marked Affirm Bank in Henderson, Nevada, as approved after the FDIC approved its deposit insurance on December 10, 2026, and added notes on the Justice Department's charge against Block, the FTC's case against Klarna, and the Independent Community Bankers of America's letter opposing MoonPay's trust bank."
+    },
+    {
       "date": "2026-12-28",
       "kind": "Data",
       "text": "Updated the Dave Bank report with the December 21 letter from 16 state attorneys general asking the OCC and the Federal Reserve to deny the charter, the National Consumer Law Center's comment, and the status of the Justice Department and FTC lawsuit."

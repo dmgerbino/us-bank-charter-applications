@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "note": "One record per filing. status is as of each source's last update; see source and note.",
  "applications": [
   {
@@ -778,7 +778,7 @@
    "source_url": "https://apps.occ.gov/CAS/home/list?fromDte=01%2F01%2F2025&toDte=12%2F17%2F2026&bankName=&charter=&state=&locType=HQ&ctrlNumber=&actionType=&filingTypes=2",
    "source_type": "primary",
    "type_basis": "OCC filing subtype code (inferred)",
-   "note": "",
+   "note": "Legal: on 12/17/2026 the Justice Department (Southern District of New York) charged parent Block with willfully failing to keep an effective anti-money-laundering program at Cash App from about November 2019 to March 2023. Block entered a 3-year deferred prosecution agreement: $964.4 million in total, $764.4 million after a $200 million credit for its 2025 regulatory penalties.",
    "report": ""
   },
   {
@@ -1006,7 +1006,7 @@
    "source_url": "https://apps.occ.gov/CAS/home/list?fromDte=01%2F01%2F2025&toDte=12%2F17%2F2026&bankName=&charter=&state=&locType=HQ&ctrlNumber=&actionType=&filingTypes=2",
    "source_type": "primary",
    "type_basis": "OCC filing subtype code (inferred)",
-   "note": "",
+   "note": "Opposition: the Independent Community Bankers of America sent the OCC a letter in December 2026 (posted 12/20) asking it to deny the application, or wait until MoonPay discloses more and the public has a chance to comment.",
    "report": ""
   },
   {
@@ -1235,7 +1235,7 @@
    "source_url": "https://dfi.utah.gov/?p=15",
    "source_type": "primary",
    "type_basis": "source",
-   "note": "",
+   "note": "Legal: on 12/15/2026 the FTC sued Klarna, Inc. in the Southern District of New York (1:26-cv-11041), saying it falsely promised that buyer protection was always included. Klarna agreed to pay $16 million to settle; the order takes effect once a judge approves it.",
    "report": ""
   },
   {
@@ -1417,15 +1417,15 @@
    "regulators": "Nevada FID + FDIC",
    "track": "ILC",
    "state": "NV",
-   "city": "",
+   "city": "Henderson",
    "date_filed": "2026-01-23",
-   "status": "Pending",
-   "status_date": "",
-   "source": "Press reports",
-   "source_url": "",
-   "source_type": "press",
+   "status": "Approved",
+   "status_date": "2026-12-10",
+   "source": "FDIC press release (FDIC email bulletin)",
+   "source_url": "https://content.govdelivery.com/accounts/USFDIC/bulletins/435db04",
+   "source_type": "primary",
    "type_basis": "source",
-   "note": "An FDIC approval was reported 12/10/2026; not confirmed at the FDIC.",
+   "note": "The FDIC approved deposit insurance on 12/10/2026 for Affirm Bank, a Nevada thrift company (Nevada's version of an ILC). Conditions include a leverage ratio of at least 15% and support from Affirm Holdings for the bank's capital and liquidity. The approval ends if the bank isn't open within 12 months. Filing date is from press reports; Nevada's own approval not checked.",
    "report": ""
   },
   {
